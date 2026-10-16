@@ -1,0 +1,68 @@
+package com.maxim.shop.controller;
+import com.maxim.shop.Entity.Product;
+import com.maxim.shop.dto.ProductCreateDto;
+import com.maxim.shop.service.PriceService;
+import com.maxim.shop.service.ProductService;
+
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Optional;
+
+import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
+@RestController
+public class ProductController {
+    private final ProductService productService;
+    private final PriceService priceService;
+    public ProductController(ProductService productService, PriceService priceService) {
+        this.productService = productService;
+        this.priceService = priceService;
+    }
+    @PutMapping("/product/{id}")
+    public ResponseEntity<Product> updateProduct(
+            @PathVariable Long id, @RequestBody ProductCreateDto productCreateDto) {
+        Optional<Product> product = productService.updateProduct(id, productCreateDto);
+        if (product.isPresent()) {
+            return ResponseEntity.ok(product.get());
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
+    @DeleteMapping ("/product/{id}")
+    public ResponseEntity<Void> deleteProduct(@PathVariable Long id){
+       boolean deleted = productService.deleteProduct(id);
+        if(deleted){
+            return ResponseEntity.ok().build();
+        }else  {
+            return ResponseEntity.notFound().build();
+        }
+    }
+    @PostMapping("/product")
+    public void createProduct(@RequestBody @Valid ProductCreateDto productCreateDto){
+        productService.createProduct(productCreateDto);
+    }
+    @GetMapping("/products")
+    public List<Product> getAllProducts(){
+        return productService.getAllProducts();
+    }
+    @GetMapping("/hello")
+    public void hello(){
+         productService.hello();
+    }
+    @GetMapping("/prise")
+    public void price(){
+        priceService.price();
+    }
+    @GetMapping("/product/{id}")
+    public ResponseEntity<Product> getProduct(@PathVariable Long id) {
+        Optional<Product> product = productService.getProduct(id);
+        if (product.isPresent()) {
+            return ResponseEntity.ok(product.get());
+        } else {
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+}
