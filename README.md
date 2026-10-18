@@ -121,7 +121,7 @@ This project is used to practice:
 - Dependency injection
 - DTOs and request validation
 - Exception handling
-- Git and GitHub workflows
+- Git and GitHub workflows 
 
 ## Status
 
