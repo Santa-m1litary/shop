@@ -5,6 +5,7 @@ import com.maxim.shop.service.PriceService;
 import com.maxim.shop.service.ProductService;
 
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,8 +41,10 @@ public class ProductController {
         }
     }
     @PostMapping("/product")
-    public void createProduct(@RequestBody @Valid ProductCreateDto productCreateDto){
-        productService.createProduct(productCreateDto);
+    public ResponseEntity<Product> createProduct(@RequestBody @Valid ProductCreateDto productCreateDto){
+        Product product = productService.createProduct(productCreateDto);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(product);
     }
     @GetMapping("/products")
     public List<Product> getAllProducts(){

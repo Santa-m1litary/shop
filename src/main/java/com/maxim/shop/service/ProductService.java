@@ -15,7 +15,7 @@ import java.util.Optional;
 public class ProductService {
 
     private String name;
-      private final ProductRepository productRepository;
+    private final ProductRepository productRepository;
 
 
 
@@ -60,12 +60,13 @@ public class ProductService {
 
     }
 
-    public void createProduct(ProductCreateDto  productCreateDto) {
+    public Product createProduct(ProductCreateDto  productCreateDto) {
+
         Product product = new Product();
 
         product.setName(productCreateDto.getName());
         product.setPrice(productCreateDto.getPrice());
-        productRepository.save(product);
+         return productRepository.save(product);
     }
 
 
