@@ -26,10 +26,13 @@ public class ProductService {
     public List<Product> getAllProducts () {
         return  productRepository.findAll();
     }
+    public List<Product> searchProductsByName (String name) {
+        return productRepository.findByNameContainingIgnoreCase(name);
+
+    }
 
     public  Optional<Product> updateProduct(Long id, ProductCreateDto productCreateDto) {
         Optional<Product> product = productRepository.findById(id);
-
 
         if (product.isPresent()) {
             Product p = product.get();

@@ -58,6 +58,10 @@ public class ProductController {
     public void price(){
         priceService.price();
     }
+    @GetMapping("/products/search")
+    public List<Product> searchProductsByName(@RequestParam("name") String name){
+        return productService.searchProductsByName(name);
+    }
     @GetMapping("/product/{id}")
     public ResponseEntity<Product> getProduct(@PathVariable Long id) {
         Optional<Product> product = productService.getProduct(id);
