@@ -5,9 +5,10 @@ import com.maxim.shop.Repository.ProductRepository;
 import com.maxim.shop.dto.ProductCreateDto;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,8 +24,8 @@ public class ProductService {
         return productRepository.findById(id);
     }
 
-    public List<Product> getAllProducts () {
-        return  productRepository.findAll();
+    public Page<Product> getAllProducts (Pageable pageable) {
+        return  productRepository.findAll(pageable);
     }
     public List<Product> searchProductsByName (String name) {
         return productRepository.findByNameContainingIgnoreCase(name);

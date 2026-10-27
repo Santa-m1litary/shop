@@ -2,6 +2,6 @@ PUT http://localhost:8080/product/9
 Content-Type: application/json
 
 {
-  "name": "Apple Phone",
+  "name": "Apple",
   "price": 30000
 }
