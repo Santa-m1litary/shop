@@ -24,13 +24,13 @@ public class ProductController {
         this.priceService = priceService;
     }
     @PutMapping("/product/{id}")
-    public ResponseEntity<Product> updateProduct(
+    public ResponseEntity<?> updateProduct(
             @PathVariable Long id, @RequestBody ProductCreateDto productCreateDto) {
         Optional<Product> product = productService.updateProduct(id, productCreateDto);
         if (product.isPresent()) {
             return ResponseEntity.ok(product.get());
         } else {
-            return ResponseEntity.notFound().build();
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Product with id" + " " + id + " " + "not found");
         }
     }
     @DeleteMapping ("/product/{id}")
@@ -65,12 +65,12 @@ public class ProductController {
         return productService.searchProductsByName(name);
     }
     @GetMapping("/product/{id}")
-    public ResponseEntity<Product> getProduct(@PathVariable Long id) {
+    public ResponseEntity<?> getProduct(@PathVariable Long id) {
         Optional<Product> product = productService.getProduct(id);
         if (product.isPresent()) {
             return ResponseEntity.ok(product.get());
         } else {
-            return ResponseEntity.notFound().build();
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Product with id" + " " + id + " " + "not found");
         }
     }
 
