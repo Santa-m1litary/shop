@@ -1,4 +1,4 @@
-PUT http://localhost:8080/product/999999
+PUT http://localhost:8080/product/9
 Content-Type: application/json
 
 {
