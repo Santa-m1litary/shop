@@ -1,5 +1,6 @@
 package com.maxim.shop.controller;
 import com.maxim.shop.Entity.Product;
+import com.maxim.shop.ProductNotFoundException;
 import com.maxim.shop.dto.ProductCreateDto;
 import com.maxim.shop.service.PriceService;
 import com.maxim.shop.service.ProductService;
@@ -66,12 +67,8 @@ public class ProductController {
     }
     @GetMapping("/product/{id}")
     public ResponseEntity<?> getProduct(@PathVariable Long id) {
-        Optional<Product> product = productService.getProduct(id);
-        if (product.isPresent()) {
-            return ResponseEntity.ok(product.get());
-        } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Product with id" + " " + id + " " + "not found");
-        }
+        Product product = productService.getProduct(id).orElseThrow(() -> new ProductNotFoundException(id));
+            return ResponseEntity.ok(product);
     }
 
 }
